@@ -4,6 +4,9 @@
 
 // TODO P4: make a constant SYSTEM here: the rules for every answer (tone, length, format).
 //          Then send it as the first message, before the user's message, in ask().
+const SYSTEM = `존댓말인 해요체로 답하세요.
+답변은 한 문단으로 작성하고 세 문장 이내로 제한하세요.
+목록, 제목, 굵은 글씨 등 마크다운 서식을 사용하지 마세요.`;
 
 // ask("a question")  ->  the model's answer, as a string
 export async function ask(question) {
@@ -16,7 +19,10 @@ export async function ask(question) {
     },
     body: JSON.stringify({
       model: process.env.LLM_MODEL,
-      messages: [{ role: "user", content: question }],
+      messages: [
+        { role: "system", content: SYSTEM },
+        { role: "user", content: question },
+      ],
     }),
   });
 
